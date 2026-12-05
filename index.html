@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes liens</title>
+  <meta name="description" content="Une sélection de 54 liens.">
+  <style>
+    /* COULEURS : change-les ici */
+    :root {
+      --fond: #ffffff;
+      --texte: #111111;
+      --discret: #767676;
+      --ligne: #e4e4e4;
+      --accent: #2f4bff;   /* essaie : #ff3b30 rouge, #00a86b vert, #ff9500 orange */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond: #0c0c0c;
+        --texte: #f5f5f5;
+        --discret: #8a8a8a;
+        --ligne: #262626;
+        --accent: #7b8cff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 72px 24px 48px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .intro {
+      margin: 0;
+      color: var(--discret);
+      font-size: 1.1rem;
+      max-width: 50ch;
+    }
+    .trait {
+      width: 48px;
+      height: 4px;
+      margin: 28px 0 40px;
+      background: var(--accent);
+      border: 0;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ligne);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      column-gap: 32px;
+    }
+    li { border-bottom: 1px solid var(--ligne); }
+    li a {
+      display: block;
+      padding: 14px 0;
+      color: var(--texte);
+      text-decoration: none;
+      transition: color 0.15s, padding-left 0.15s;
+    }
+    li a:hover { color: var(--accent); padding-left: 8px; }
+    li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+      color: var(--discret);
+      font-size: 0.9rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      li a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <!-- MODIFIE LE TITRE ET LA PHRASE CI-DESSOUS -->
+    <h1>Mes liens</h1>
+    <p class="intro">Une sélection de 54 liens, réunis au même endroit.</p>
+    <hr class="trait">
+
+    <!-- POUR CHAQUE LIEN : remplace "lien" dans href="lien" par ton adresse
+         (ex : https://exemple.com) et le texte "lien" par le nom à afficher. -->
+    <ul>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>© 2026</p>
+  </footer>
+
+</body>
+</html>
