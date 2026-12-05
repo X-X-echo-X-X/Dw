@@ -6,13 +6,16 @@
   <title>Mes liens</title>
   <meta name="description" content="Une sélection de 54 liens.">
   <style>
-    /* COULEURS : change-les ici */
     :root {
       --fond: #ffffff;
       --texte: #111111;
       --discret: #767676;
       --ligne: #e4e4e4;
-      --accent: #2f4bff;   /* essaie : #ff3b30 rouge, #00a86b vert, #ff9500 orange */
+      --accent: #2f4bff;
+      --btn-bg: #f4f5ff;
+      --btn-hover: #e8eaff;
+      --toast-bg: #111;
+      --toast-fg: #fff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -21,6 +24,10 @@
         --discret: #8a8a8a;
         --ligne: #262626;
         --accent: #7b8cff;
+        --btn-bg: #1a1c2e;
+        --btn-hover: #252842;
+        --toast-bg: #f5f5f5;
+        --toast-fg: #111;
       }
     }
     * { box-sizing: border-box; }
@@ -48,7 +55,13 @@
       margin: 0;
       color: var(--discret);
       font-size: 1.1rem;
-      max-width: 50ch;
+      max-width: 55ch;
+    }
+    .note {
+      margin: 12px 0 0;
+      color: var(--discret);
+      font-size: 0.95rem;
+      max-width: 55ch;
     }
     .trait {
       width: 48px;
@@ -57,25 +70,35 @@
       background: var(--accent);
       border: 0;
     }
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--ligne);
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      column-gap: 32px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
     }
-    li { border-bottom: 1px solid var(--ligne); }
-    li a {
-      display: block;
-      padding: 14px 0;
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ligne);
+      background: var(--btn-bg);
       color: var(--texte);
-      text-decoration: none;
-      transition: color 0.15s, padding-left 0.15s;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+      text-align: center;
     }
-    li a:hover { color: var(--accent); padding-left: 8px; }
-    li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     footer {
       max-width: 880px;
       margin: 0 auto;
@@ -83,82 +106,147 @@
       color: var(--discret);
       font-size: 0.9rem;
     }
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--toast-bg);
+      color: var(--toast-fg);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+      z-index: 9999;
+      max-width: min(90vw, 360px);
+      text-align: center;
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
     @media (prefers-reduced-motion: reduce) {
-      li a { transition: none; }
+      .btn, #toast { transition: none; }
     }
   </style>
 </head>
 <body>
 
   <main class="page">
-    <!-- MODIFIE LE TITRE ET LA PHRASE CI-DESSOUS -->
     <h1>Mes liens</h1>
     <p class="intro">Une sélection de 54 liens, réunis au même endroit.</p>
+    <p class="note">Appuie sur un bouton pour copier le lien.</p>
     <hr class="trait">
 
-    <!-- POUR CHAQUE LIEN : remplace "lien" dans href="lien" par ton adresse
-         (ex : https://exemple.com) et le texte "lien" par le nom à afficher. -->
-    <ul>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-      <li><a href="lien" target="_blank" rel="noopener">lien</a></li>
-    </ul>
+    <div class="grid">
+      <button type="button" class="btn" data-url="http://74uxn2ghic5qlzm47dig72ddfduyku6aqeu5gnhhypniufitlbkgypid.onion/fr/posts">Lien 1</button>
+      <button type="button" class="btn" data-url="https://ahmia.fi/">Lien 2</button>
+      <button type="button" class="btn" data-url="http://fnqb5m2m7tmk2cvs4ybsgclwwrzedmkxg4iqh45anwpw2txkihpb4lyd.onion/">Lien 3</button>
+      <button type="button" class="btn" data-url="http://basheqtvzqwz4vp6ks5lm2ocq7i6tozqgf6vjcasj4ezmsy4bkpshhyd.onion/">Lien 4</button>
+      <button type="button" class="btn" data-url="http://bmgunsyop5qa34nzrayd6shsovsukwbbscyo2hbu3ri7b2ghw6sjgrad.onion/">Lien 5</button>
+      <button type="button" class="btn" data-url="http://blackma333zetynnrblc7uidfp2tewhtwpojxxvmty3n4cdsc7iyukad.onion/products.php?action=added&page=1">Lien 6</button>
+      <button type="button" class="btn" data-url="http://cardzilevs4j4nj6uswfwf35oxnp64yrrtazjgap2w3vgoz2pwkp6sqd.onion/">Lien 7</button>
+      <button type="button" class="btn" data-url="http://pliy7tiq6jf77gkg2sezlx7ljynkysxq6ptmfbfcdyrvihp7i6imyyqd.onion/">Lien 8</button>
+      <button type="button" class="btn" data-url="http://darklcdkooakzfpfef2bpo2yzjgeh3csdxgv6usiw223s7ay2ghdgnad.onion/">Lien 9</button>
+      <button type="button" class="btn" data-url="https://ezdhgsy2aw7zg54z6dqsutrduhl22moami5zv2zt6urr6vub7gs6wfad.onion/">Lien 10</button>
+      <button type="button" class="btn" data-url="http://g7ejphhubv5idbbu3hb3wawrs5adw7tkx7yjabnf65xtzztgg4hcsqqd.onion/">Lien 11</button>
+      <button type="button" class="btn" data-url="http://darkzqtmbdeauwq5mzcmgeeuhet42fhfjj4p5wbak3ofx2yqgecoeqyd.onion/d/dig">Lien 12</button>
+      <button type="button" class="btn" data-url="http://3q6ytxkudm5zeaje3xg7sg6ogzqy6bugchpshwgvj6ckao4m3u2dsgyd.onion/service/dig-ai">Lien 13</button>
+      <button type="button" class="btn" data-url="http://doxmeuwlfdo5e4d3o4hoxvrp2cljuzzghmq4stobq2kmycl6c4lyu6yd.onion/">Lien 14</button>
+      <button type="button" class="btn" data-url="http://torshopogptfzg7otkob4ewmzbdbutpbe37lwbfqvrirqnmqqcladkad.onion/category.php?category=Drugs">Lien 15</button>
+      <button type="button" class="btn" data-url="https://echo-chat-xk9pqm3vltr7.netlify.app/">Lien 16</button>
+      <button type="button" class="btn" data-url="http://hacktowns3sba2xavxecm23aoocvzciaxirh3vekg2ovzdjgjxedfvqd.onion/">Lien 17</button>
+      <button type="button" class="btn" data-url="http://hyjgsnkanan2wsrksd53na4xigtxhlz57estwqtptzhpa53rxz53pqad.onion/">Lien 18</button>
+      <button type="button" class="btn" data-url="http://fawkesgrixgdi6mepgocuntt34o73okuasaxmuqyu4miskuhhzp2dgad.onion/anti-phishing">Lien 19</button>
+      <button type="button" class="btn" data-url="http://jkie5viyrmymttownlksylz5vipyxxvs6qgy2yybgbssoiuf7a7klpqd.onion/">Lien 20</button>
+      <button type="button" class="btn" data-url="https://fs17.lol/">Lien 21</button>
+      <button type="button" class="btn" data-url="http://french7kmhfjdu7yziajqsfs2m6qamtm3o2flwjq4yxdo5fd7jpg4byd.onion/">Lien 22</button>
+      <button type="button" class="btn" data-url="https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad.onion/">Lien 23</button>
+      <button type="button" class="btn" data-url="http://torshopogptfzg7otkob4ewmzbdbutpbe37lwbfqvrirqnmqqcladkad.onion/vendor.php?vendor=gamer-studio">Lien 24</button>
+      <button type="button" class="btn" data-url="http://torshopogptfzg7otkob4ewmzbdbutpbe37lwbfqvrirqnmqqcladkad.onion/category.php?category=Gift%20Cards">Lien 25</button>
+      <button type="button" class="btn" data-url="http://er4zfrbcc4xyss7pstxc23lk67sqprnfu4d4ybmd7ehy2uakhi5mcjqd.onion/">Lien 26</button>
+      <button type="button" class="btn" data-url="http://hsssfzzzxboe66mtswcrhxpzlmiejv246pun3ttasg3x4y6xayjag5id.onion/search.php">Lien 27</button>
+      <button type="button" class="btn" data-url="http://torshopogptfzg7otkob4ewmzbdbutpbe37lwbfqvrirqnmqqcladkad.onion/category.php?category=Hacking">Lien 28</button>
+      <button type="button" class="btn" data-url="http://hacktowns3sba2xavxecm23aoocvzciaxirh3vekg2ovzdjgjxedfvqd.onion/Resources/View/ACTID">Lien 29</button>
+      <button type="button" class="btn" data-url="http://torshopogptfzg7otkob4ewmzbdbutpbe37lwbfqvrirqnmqqcladkad.onion/home.php">Lien 30</button>
+      <button type="button" class="btn" data-url="http://74uxn2ghic5qlzm47dig72ddfduyku6aqeu5gnhhypniufitlbkgypid.onion/">Lien 31</button>
+      <button type="button" class="btn" data-url="http://n6vbpq45rw3zgwg6hgkrq5nqfpzu3e46irzbrknoowe2bxo4dbgk62yd.onion/">Lien 32</button>
+      <button type="button" class="btn" data-url="http://leaklook7mhf6yfp6oyoyoe6rk7gmpuv2wdk5hgwhtu2ym5f4zvit7yd.onion/">Lien 33</button>
+      <button type="button" class="btn" data-url="http://leftychans5gstl4zee2ecopkv6qvzsrbikwxnejpylwcho2yvh4owad.onion/">Lien 34</button>
+      <button type="button" class="btn" data-url="http://mgujzgtqcnn3majscmqpgwbzulgf3iuilmcx6qvkzfr5x5vx4iqolzad.onion/tor/links.html">Lien 35</button>
+      <button type="button" class="btn" data-url="http://g7c2ym6w5ytw4lvxkni3ijjxq4aemyvme53afhai233jciuendboeaqd.onion/login.php">Lien 36</button>
+      <button type="button" class="btn" data-url="http://marketop4h7ijw25uz2mqphgmtii5fb2w6zxz4jkrdobb7gmr7c7fcid.onion/app/market.php?q=&cat=45&vendor=&ships_to=&fpage=1&page=1">Lien 37</button>
+      <button type="button" class="btn" data-url="http://obsidiand244wsh2jnmqvnim2becs73dims5wc5hzse3o5ywvw6ryoyd.onion/home">Lien 38</button>
+      <button type="button" class="btn" data-url="http://endtovmbc5vokdpnxrhajcwgkfbkfz4wbyhbj6ueisai4prtvencheyd.onion/">Lien 39</button>
+      <button type="button" class="btn" data-url="https://tools.osintnewsletter.com/">Lien 40</button>
+      <button type="button" class="btn" data-url="https://www.propublica.org/">Lien 41</button>
+      <button type="button" class="btn" data-url="http://psyshopshweetovp4em654waimmcjsf7eqifwe2d4qhnluk2b24r6dqd.onion/">Lien 42</button>
+      <button type="button" class="btn" data-url="https://reacher-cdc.ru/">Lien 43</button>
+      <button type="button" class="btn" data-url="https://shnyhntww34phqoa6dcgnvps2yu7dlwzmy5lkvejwjdo6z7bmgshzayd.onion/?c=TV8APP8tLZ6GsTxnJ">Lien 44</button>
+      <button type="button" class="btn" data-url="https://streamflix2.site/">Lien 45</button>
+      <button type="button" class="btn" data-url="http://suprbaydvdcaynfo4dgdzgxb4zuso7rftlil5yg5kqjefnw4wq4ulcad.onion/Forum-Movies">Lien 46</button>
+      <button type="button" class="btn" data-url="https://swattedw.tf/">Lien 47</button>
+      <button type="button" class="btn" data-url="https://thehidden-wiki.org/wiki/index.php/Main_Page">Lien 48</button>
+      <button type="button" class="btn" data-url="https://torlinks.id/index.html@p=888.html">Lien 49</button>
+      <button type="button" class="btn" data-url="http://7wsvq2aw5ypduujgcn2zauq7sor2kqrqidguwwtersivfa6xcmdtaayd.onion/">Lien 50</button>
+      <button type="button" class="btn" data-url="http://usjud5dldeerj27rtx3ntrv3lxcnd4lqz65exlwb23nnjjpgoez5boad.onion/">Lien 51</button>
+      <button type="button" class="btn" data-url="https://ygg.gratis/">Lien 52</button>
+      <button type="button" class="btn" data-url="https://digdig2nugjpszzmqe5ep2bk7lqfpdlyrkojsx2j6kzalnrqtwedr3id.onion/">Lien 53</button>
+      <button type="button" class="btn" data-url="http://darknet77vonbqeatfsnawm5jtnoci5z22mxay6cizmoucgmz52mwyad.onion/">Lien 54</button>
+    </div>
   </main>
 
   <footer>
     <p>© 2026</p>
   </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-url');
+        if (!url) return;
+        const ok = await copyToClipboard(url);
+        showToast(ok ? 'Lien copié' : 'Échec de la copie');
+      });
+    });
+  </script>
 
 </body>
 </html>
